@@ -1,0 +1,72 @@
+{
+  "deck": "The receipts are in.",
+  "academic": {
+    "label": "Graduate",
+    "degree": "Bachelor of Informatics",
+    "school": "Telkom University",
+    "period": "2019 — 2023",
+    "gpa": "3.90",
+    "scale": "4.00",
+    "thesis": "Balinese Script Handwriting Recognition Using Faster R-CNN"
+  },
+  "awards": [
+    {
+      "title": "Bachelor of Informatics",
+      "issuer": "Telkom University",
+      "year": 2023,
+      "rank": "Cum Laude"
+    },
+    {
+      "title": "Bangkit Academy 2022 — Machine Learning Path",
+      "issuer": "Google, GoTo & Traveloka",
+      "year": 2022,
+      "rank": "Distinction"
+    },
+    {
+      "title": "Bangkit Capstone Recommender System",
+      "issuer": "Top 53 of 433 projects",
+      "year": 2022,
+      "rank": "Top 53"
+    },
+    {
+      "title": "Data Analysis Competition",
+      "issuer": "IFest UNPAD",
+      "year": 2022,
+      "rank": "1st Place"
+    },
+    {
+      "title": "Data Competition",
+      "issuer": "ISFEST UMN",
+      "year": 2021,
+      "rank": "1st Place"
+    },
+    {
+      "title": "Statistics in Action",
+      "issuer": "Universitas Islam Indonesia",
+      "year": 2021,
+      "rank": "Finalist"
+    },
+    {
+      "title": "Kaltim Tuntas Scholarship",
+      "issuer": "East Kalimantan Provincial Government",
+      "year": 2020,
+      "rank": "Awardee"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Study on the Dynamics of COVID-19 Cases in Achieving Herd Immunity in Indonesia",
+      "publisher": "IEEE ICICyTA 2021",
+      "year": 2021,
+      "href": "https://doi.org/10.1109/ICICyTA53712.2021.9689122",
+      "badge": "IEEE"
+    },
+    {
+      "title": "Balinese Script Handwriting Recognition Using Faster R-CNN",
+      "publisher": "Jurnal RESTI, Vol 7 No 6",
+      "year": 2023,
+      "href": "https://doi.org/10.29207/resti.v7i6.5176",
+      "badge": "Sinta 2"
+    }
+  ]
+}

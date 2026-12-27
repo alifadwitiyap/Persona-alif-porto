@@ -1,0 +1,37 @@
+{
+  "title": "4 LIFE — Alif Adwitiya Pratama",
+  "description": "Portfolio of Alif Adwitiya Pratama. Built 4 Life — from real life needs to real life solutions.",
+  "url": "https://alifadwitiyap.github.io/Persona-alif-porto/",
+  "locale": "en",
+  "ogImage": "assets/images/og-cover.jpg",
+  "navigation": [
+    {
+      "label": "Start",
+      "target": "hero"
+    },
+    {
+      "label": "Identity File",
+      "target": "identity-file"
+    },
+    {
+      "label": "Hall of Fame",
+      "target": "hall-of-fame"
+    },
+    {
+      "label": "Skill Arsenal",
+      "target": "skill-arsenal"
+    },
+    {
+      "label": "Mission Log",
+      "target": "mission-log"
+    },
+    {
+      "label": "Case Files",
+      "target": "case-files"
+    },
+    {
+      "label": "Open Channel",
+      "target": "open-channel"
+    }
+  ]
+}

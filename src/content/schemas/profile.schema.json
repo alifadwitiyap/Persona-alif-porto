@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "4 LIFE profile content",
+  "type": "object",
+  "required": ["name", "role", "bio", "portrait", "links"],
+  "additionalProperties": false,
+  "properties": {"name":{"type":"string"},"handle":{"type":"string"},"role":{"type":"string"},"headline":{"type":"string"},"tagline":{"type":"string"},"location":{"type":"string"},"bio":{"type":"array","items":{"type":"string"}},"portrait":{"type":"object","required":["src","alt"]},"links":{"type":"array","items":{"type":"object","required":["label","href","kind"]}},"focusTags":{"type":"array","items":{"type":"string"}},"quickFacts":{"type":"array","items":{"type":"object","required":["value","label"]}}}
+}

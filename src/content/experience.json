@@ -1,0 +1,57 @@
+[
+  {
+    "id": "mandiri",
+    "period": "Mar 2025 — Present",
+    "role": "Assistant Manager — Collection System & Data Analyst",
+    "organization": "PT Bank Mandiri (Persero) Tbk.",
+    "summary": "Full-time · On-site · Jakarta",
+    "highlights": [
+      "Translate collection-process needs from business users, operations and IT into technical specifications and system improvements.",
+      "Lead and support collection system projects: testing, go-live coordination, post-implementation review.",
+      "Use data analytics to find performance trends and optimise collection workflows.",
+      "Drive automation of repetitive work through RPA for higher efficiency and accuracy.",
+      "Lead a 16-member technical team: set priorities, delegate, and keep service quality high."
+    ],
+    "accent": "#e51e2b",
+    "tags": [
+      "Data Analytics",
+      "RPA",
+      "System Analysis",
+      "Team Lead"
+    ]
+  },
+  {
+    "id": "mandiri-odp",
+    "period": "Sep 2024 — Mar 2025",
+    "role": "Officer Development Program — Risk Management",
+    "organization": "PT Bank Mandiri (Persero) Tbk.",
+    "summary": "Graduate program · On-site · Jakarta",
+    "highlights": [
+      "Rotational development program across risk management functions.",
+      "Built the foundation for the current collection-system and analytics role."
+    ],
+    "accent": "#ff3344",
+    "tags": [
+      "Risk Management",
+      "Banking"
+    ]
+  },
+  {
+    "id": "bangkit",
+    "period": "2022",
+    "role": "Machine Learning Path — Distinction Graduate",
+    "organization": "Bangkit Academy 2022 — Google, GoTo & Traveloka",
+    "summary": "Apprenticeship · Remote",
+    "highlights": [
+      "Graduated with Distinction, in the top 10% of the cohort.",
+      "Built a recommender system selected as one of the TOP 53 projects out of 433."
+    ],
+    "accent": "#22e0f5",
+    "tags": [
+      "Machine Learning",
+      "Recommender",
+      "Distinction",
+      "TOP 53"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alifadwitiyap.github.io/Persona-alif-porto/schemas/content-domain.json",
+  "title": "4 LIFE content domain schemas",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "site": {"$ref":"#/$defs/site"},
+    "profile": {"$ref":"#/$defs/profile"},
+    "hall-of-fame": {"$ref":"#/$defs/hallOfFame"},
+    "skills": {"type":"array","items":{"$ref":"#/$defs/skill"}},
+    "experience": {"type":"array","items":{"$ref":"#/$defs/experience"}},
+    "projects": {"type":"array","items":{"$ref":"#/$defs/project"}},
+    "section-moods": {"type":"array","items":{"$ref":"#/$defs/sectionMood"}}
+  },
+  "required": ["site","profile","hall-of-fame","skills","experience","projects","section-moods"],
+  "$defs": {
+    "site":{"type":"object","required":["title","description","url","locale","ogImage","navigation"],"properties":{"title":{"type":"string"},"description":{"type":"string"},"url":{"type":"string","format":"uri"},"locale":{"type":"string"},"ogImage":{"type":"string"},"navigation":{"type":"array","items":{"type":"object","required":["label","target"],"properties":{"label":{"type":"string"},"target":{"type":"string"}},"additionalProperties":false}}},"additionalProperties":false},
+    "profile":{"type":"object","required":["name","role","bio","portrait","links"],"properties":{"name":{"type":"string"},"handle":{"type":"string"},"role":{"type":"string"},"headline":{"type":"string"},"tagline":{"type":"string"},"location":{"type":"string"},"bio":{"type":"array","items":{"type":"string"}},"portrait":{"type":"object","required":["src","alt"],"properties":{"src":{"type":"string"},"alt":{"type":"string"}},"additionalProperties":false},"links":{"type":"array","items":{"type":"object","required":["label","href","kind"],"properties":{"label":{"type":"string"},"href":{"type":"string"},"kind":{"enum":["github","linkedin","email","other"]}},"additionalProperties":false}},"focusTags":{"type":"array","items":{"type":"string"}},"quickFacts":{"type":"array","items":{"type":"object","required":["value","label"],"properties":{"value":{"type":"string"},"label":{"type":"string"}},"additionalProperties":false}}},"additionalProperties":false},
+    "hallOfFame":{"type":"object","required":["awards","publications"],"properties":{"deck":{"type":"string"},"academic":{"type":"object"},"awards":{"type":"array","items":{"type":"object","required":["title","issuer"],"properties":{"title":{"type":"string"},"issuer":{"type":"string"},"year":{"type":"integer"},"rank":{"type":"string"}},"additionalProperties":false}},"publications":{"type":"array","items":{"type":"object","required":["title","publisher"],"properties":{"title":{"type":"string"},"publisher":{"type":"string"},"year":{"type":"integer"},"href":{"type":"string"},"badge":{"type":"string"}},"additionalProperties":false}}},"additionalProperties":false},
+    "skill":{"type":"object","required":["id","label","group"],"properties":{"id":{"type":"string"},"label":{"type":"string"},"group":{"type":"string"}},"additionalProperties":false},
+    "experience":{"type":"object","required":["id","period","role","organization","summary","highlights"],"properties":{"id":{"type":"string"},"period":{"type":"string"},"role":{"type":"string"},"organization":{"type":"string"},"summary":{"type":"string"},"highlights":{"type":"array","items":{"type":"string"}},"accent":{"type":"string"},"tags":{"type":"array","items":{"type":"string"}}},"additionalProperties":false},
+    "project":{"type":"object","required":["id","name","description","repoUrl"],"properties":{"id":{"type":"string"},"name":{"type":"string"},"description":{"type":"string"},"language":{"type":"string"},"stars":{"type":"integer","minimum":0},"forks":{"type":"integer","minimum":0},"branch":{"type":"string"},"isFork":{"type":"boolean"},"repoUrl":{"type":"string"},"homepage":{"type":"string"},"year":{"type":"string"},"topics":{"type":"array","items":{"type":"string"}},"caseFile":{"type":"object"}},"additionalProperties":false},
+    "sectionMood":{"type":"object","required":["id","name","accent","progress","story","menu","scene"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"index":{"type":"string"},"name":{"type":"string"},"accent":{"type":"string"},"progress":{"type":"object"},"story":{"type":"object"},"menu":{"type":"object"},"scene":{"type":"object"},"presets":{"type":"object"}},"additionalProperties":false}
+  }
+}

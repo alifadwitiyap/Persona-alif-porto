@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ndetcstemmer",
+    "name": "NDETCStemmer",
+    "description": "Library implementing a nondeterministic, context-based stemming method for ambiguous Indonesian words (words with more than one morphological meaning).",
+    "language": "Python",
+    "stars": 13,
+    "forks": 3,
+    "branch": "master",
+    "isFork": false,
+    "repoUrl": "https://github.com/alifadwitiyap/NDETCStemmer",
+    "year": "2022",
+    "topics": [
+      "indonesian-language",
+      "nlp-library",
+      "nlp-stemming"
+    ],
+    "caseFile": {
+      "problem": "Indonesian stemming breaks down on ambiguous words — words with more than one morphological meaning, where a single deterministic rule produces the wrong root.",
+      "role": "Creator and maintainer of the library and its published package.",
+      "approach": "A nondeterministic, context-based stemming method that keeps the candidate readings of an ambiguous word and resolves them from context, packaged as a reusable Python library and published on PyPI.",
+      "why": "Reliable text normalisation is the unglamorous foundation of every downstream Indonesian NLP task.",
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/NDETCStemmer"
+        }
+      ],
+      "outcome": ""
+    }
+  },
+  {
+    "id": "unword",
+    "name": "unword",
+    "description": "A tiny web app that breaks a long password or string into vertical per-character output.",
+    "language": "CSS",
+    "stars": 0,
+    "forks": 0,
+    "branch": "master",
+    "isFork": false,
+    "repoUrl": "https://github.com/alifadwitiyap/unword",
+    "year": "2026",
+    "topics": [
+      "web",
+      "tool"
+    ],
+    "caseFile": {
+      "problem": "Long passwords and strings are hard to read back and verify character by character in a normal horizontal layout.",
+      "role": "Creator — concept, implementation, and styling.",
+      "approach": "A minimal, dependency-free web app that reflows any input string into vertical per-character output so each character can be checked at a glance.",
+      "why": "A small, sharp utility that solves one real annoyance completely — the kind of tool you reach for once and keep.",
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/unword"
+        }
+      ],
+      "outcome": ""
+    }
+  },
+  {
+    "id": "online-store-digital-records",
+    "name": "online-store-digital-records",
+    "description": "Tugas Besar DIPL",
+    "language": "JavaScript",
+    "stars": 1,
+    "forks": 0,
+    "branch": "main",
+    "isFork": true,
+    "repoUrl": "https://github.com/alifadwitiyap/online-store-digital-records",
+    "homepage": "https://online-store-digital-records-theta.vercel.app",
+    "caseFile": {
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/online-store-digital-records"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wa-bulk",
+    "name": "WA-Bulk",
+    "description": "Personal WhatsApp bulk sender with scheduled or ad-hoc broadcasts, monitoring dashboard, and responsible-sending guard.",
+    "language": "Python",
+    "stars": 1,
+    "forks": 0,
+    "branch": "master",
+    "isFork": false,
+    "repoUrl": "https://github.com/alifadwitiyap/WA-Bulk",
+    "year": "2026",
+    "topics": [
+      "streamlit",
+      "openwa",
+      "sqlite"
+    ],
+    "caseFile": {
+      "problem": "Sending the same message to many contacts by hand is slow and easy to get wrong, while naive bulk senders risk flooding recipients.",
+      "role": "Creator — architecture, sending engine, and guard design.",
+      "approach": "A Streamlit app over an OpenWA + SQLite stack: scheduled or ad-hoc broadcasts, a monitoring dashboard, and a responsible-sending guard built from rate limits, send jitter, and cooldown windows.",
+      "why": "Automating a repetitive communication task — with guardrails that keep it responsible instead of spammy.",
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/WA-Bulk"
+        }
+      ],
+      "outcome": ""
+    }
+  },
+  {
+    "id": "bloopie",
+    "name": "bloopie",
+    "description": "Orca Boop quota and account switching plugin for Orca.",
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "branch": "main",
+    "isFork": false,
+    "repoUrl": "https://github.com/alifadwitiyap/bloopie",
+    "caseFile": {
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/bloopie"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cctv-jkt-map",
+    "name": "cctv-jkt-map",
+    "description": "Map CCTV Jakarta — React+Vite+TS and Rust WASM core with Stream Health Inspector and Camera Corridor.",
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "branch": "main",
+    "isFork": false,
+    "repoUrl": "https://github.com/alifadwitiyap/cctv-jkt-map",
+    "caseFile": {
+      "proof": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/alifadwitiyap/cctv-jkt-map"
+        }
+      ]
+    }
+  }
+]

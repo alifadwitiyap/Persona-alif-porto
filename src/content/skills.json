@@ -1,0 +1,112 @@
+[
+  {
+    "id": "core-machine-learning",
+    "label": "Machine Learning",
+    "group": "Core"
+  },
+  {
+    "id": "core-sql",
+    "label": "SQL",
+    "group": "Core"
+  },
+  {
+    "id": "core-python",
+    "label": "Python",
+    "group": "Core"
+  },
+  {
+    "id": "core-data-visualization",
+    "label": "Data Visualization",
+    "group": "Core"
+  },
+  {
+    "id": "core-statistics",
+    "label": "Statistics",
+    "group": "Core"
+  },
+  {
+    "id": "data-cloud-data-engineering",
+    "label": "Data Engineering",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-data-warehousing",
+    "label": "Data Warehousing",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-bigquery",
+    "label": "BigQuery",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-apache-spark",
+    "label": "Apache Spark",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-gcp",
+    "label": "GCP",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-microsoft-fabric",
+    "label": "Microsoft Fabric",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "data-cloud-talend",
+    "label": "Talend",
+    "group": "Data & Cloud"
+  },
+  {
+    "id": "engineering-back-end-development",
+    "label": "Back-end Development",
+    "group": "Engineering"
+  },
+  {
+    "id": "engineering-rest-api",
+    "label": "REST API",
+    "group": "Engineering"
+  },
+  {
+    "id": "engineering-cloud-computing",
+    "label": "Cloud Computing",
+    "group": "Engineering"
+  },
+  {
+    "id": "engineering-java",
+    "label": "Java",
+    "group": "Engineering"
+  },
+  {
+    "id": "engineering-kotlin",
+    "label": "Kotlin",
+    "group": "Engineering"
+  },
+  {
+    "id": "applied-ai-agentic-ai",
+    "label": "Agentic AI",
+    "group": "Applied AI"
+  },
+  {
+    "id": "domain-banking",
+    "label": "Banking",
+    "group": "Domain"
+  },
+  {
+    "id": "domain-risk-management",
+    "label": "Risk Management",
+    "group": "Domain"
+  },
+  {
+    "id": "domain-rpa-automation",
+    "label": "RPA Automation",
+    "group": "Domain"
+  },
+  {
+    "id": "domain-system-analysis",
+    "label": "System Analysis",
+    "group": "Domain"
+  }
+]

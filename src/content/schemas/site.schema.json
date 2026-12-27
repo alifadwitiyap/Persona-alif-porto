@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "4 LIFE site content",
+  "type": "object",
+  "required": ["title", "description", "url", "locale", "ogImage", "navigation"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {"type": "string"}, "description": {"type": "string"}, "url": {"type": "string", "format": "uri"}, "locale": {"type": "string"}, "ogImage": {"type": "string"},
+    "navigation": {"type": "array", "items": {"type": "object", "required": ["label", "target"], "additionalProperties": false, "properties": {"label": {"type": "string"}, "target": {"type": "string"}}}}
+  }
+}

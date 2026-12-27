@@ -1,0 +1,273 @@
+[
+  {
+    "id": "hero",
+    "name": "Start",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 0,
+      "label": "START"
+    },
+    "story": {
+      "act": "SIGNAL",
+      "beat": "A signal enters the system."
+    },
+    "menu": {
+      "index": "00",
+      "label": "START",
+      "hud": "Start"
+    },
+    "scene": {
+      "focus": 0.9,
+      "camX": 0,
+      "camY": 0.2,
+      "layout": "archiveCore",
+      "motion": "orbit"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 1.05,
+        "camX": 0,
+        "camY": 0.5
+      },
+      "wide": {
+        "focus": 0.9,
+        "camX": 0,
+        "camY": 0.2
+      }
+    }
+  },
+  {
+    "id": "identity-file",
+    "title": "Profile",
+    "index": "01 / IDENTITY FILE",
+    "name": "Identity File",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 1,
+      "label": "IDENTITY FILE"
+    },
+    "story": {
+      "act": "IDENTIFY",
+      "beat": "The person behind the model."
+    },
+    "menu": {
+      "index": "01",
+      "label": "IDENTITY FILE",
+      "hud": "Identity File"
+    },
+    "scene": {
+      "focus": 1.5,
+      "camX": -0.7,
+      "camY": 0.1,
+      "layout": "portraitFrame",
+      "motion": "orbit"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 1.7,
+        "camX": -0.25,
+        "camY": 0.35
+      },
+      "wide": {
+        "focus": 1.4,
+        "camX": -0.9,
+        "camY": 0.1
+      }
+    }
+  },
+  {
+    "id": "hall-of-fame",
+    "title": "Hall of Fame",
+    "index": "02 / HALL OF FAME",
+    "name": "Hall of Fame",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 2,
+      "label": "HALL OF FAME"
+    },
+    "story": {
+      "act": "PROVE",
+      "beat": "Signals become evidence."
+    },
+    "menu": {
+      "index": "02",
+      "label": "HALL OF FAME",
+      "hud": "Hall of Fame"
+    },
+    "scene": {
+      "focus": 1.75,
+      "camX": 0.5,
+      "camY": 0.05,
+      "layout": "shardField",
+      "motion": "rise"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 1.95,
+        "camX": 0.25,
+        "camY": 0.3
+      },
+      "wide": {
+        "focus": 1.65,
+        "camX": 0.6,
+        "camY": 0.05
+      }
+    }
+  },
+  {
+    "id": "skill-arsenal",
+    "title": "Skills",
+    "index": "03 / SKILL ARSENAL",
+    "name": "Skill Arsenal",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 3,
+      "label": "SKILL ARSENAL"
+    },
+    "story": {
+      "act": "ARM",
+      "beat": "Tools are only useful in motion."
+    },
+    "menu": {
+      "index": "03",
+      "label": "SKILL ARSENAL",
+      "hud": "Skill Arsenal"
+    },
+    "scene": {
+      "focus": 2,
+      "camX": 0.6,
+      "camY": -0.1,
+      "layout": "constellation",
+      "motion": "pulse"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 2.2,
+        "camX": 0.3,
+        "camY": 0.15
+      },
+      "wide": {
+        "focus": 1.9,
+        "camX": 0.75,
+        "camY": -0.1
+      }
+    }
+  },
+  {
+    "id": "mission-log",
+    "title": "Experience",
+    "index": "04 / MISSION LOG",
+    "name": "Mission Log",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 4,
+      "label": "MISSION LOG"
+    },
+    "story": {
+      "act": "MOVE",
+      "beat": "Every role leaves a trace."
+    },
+    "menu": {
+      "index": "04",
+      "label": "MISSION LOG",
+      "hud": "Mission Log"
+    },
+    "scene": {
+      "focus": 2.6,
+      "camX": -0.5,
+      "camY": 0.15,
+      "layout": "timelineRail",
+      "motion": "rise"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 2.8,
+        "camX": -0.2,
+        "camY": 0.3
+      },
+      "wide": {
+        "focus": 2.5,
+        "camX": -0.65,
+        "camY": 0.15
+      }
+    }
+  },
+  {
+    "id": "case-files",
+    "title": "Projects",
+    "index": "05 / CASE FILES",
+    "name": "Case Files",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 5,
+      "label": "CASE FILES"
+    },
+    "story": {
+      "act": "DEPLOY",
+      "beat": "Evidence, not decoration."
+    },
+    "menu": {
+      "index": "05",
+      "label": "CASE FILES",
+      "hud": "Case Files"
+    },
+    "scene": {
+      "focus": 3.1,
+      "camX": 0.5,
+      "camY": 0,
+      "layout": "shardField",
+      "motion": "parallax"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 3.3,
+        "camX": 0.25,
+        "camY": 0.1
+      },
+      "wide": {
+        "focus": 3,
+        "camX": 0.6,
+        "camY": 0
+      }
+    }
+  },
+  {
+    "id": "open-channel",
+    "title": "Let's talk",
+    "index": "06 / OPEN CHANNEL",
+    "name": "Open Channel",
+    "accent": "#e51e2b",
+    "progress": {
+      "step": 6,
+      "label": "OPEN CHANNEL"
+    },
+    "story": {
+      "act": "CONTINUE",
+      "beat": "The next signal needs a receiver."
+    },
+    "menu": {
+      "index": "06",
+      "label": "OPEN CHANNEL",
+      "hud": "Open Channel"
+    },
+    "scene": {
+      "focus": 3.6,
+      "camX": 0,
+      "camY": 0.2,
+      "layout": "archiveCore",
+      "motion": "settle"
+    },
+    "presets": {
+      "portrait": {
+        "focus": 3.8,
+        "camX": 0.15,
+        "camY": 0.4
+      },
+      "wide": {
+        "focus": 3.5,
+        "camX": 0,
+        "camY": 0.2
+      }
+    }
+  }
+]

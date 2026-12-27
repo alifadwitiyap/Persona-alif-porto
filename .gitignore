@@ -21,3 +21,10 @@ __pycache__/
 
 # Dependencies (never committed — installed with npm i)
 node_modules/
+dist/
+
+# Local Orca audit artifacts
+.orca/
+
+# Local task contract
+SPEC.md

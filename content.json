@@ -508,6 +508,7 @@
       "featured": true,
       "lang": "Python",
       "stars": 13,
+      "forks": 3,
       "year": "2022",
       "topics": [
         "indonesian-language",
@@ -516,6 +517,7 @@
       ],
       "desc": "Library implementing a nondeterministic, context-based stemming method for ambiguous Indonesian words (words with more than one morphological meaning).",
       "url": "https://github.com/alifadwitiyap/NDETCStemmer",
+      "fork": false,
       "caseFile": {
         "problem": "Indonesian stemming breaks down on ambiguous words — words with more than one morphological meaning, where a single deterministic rule produces the wrong root.",
         "role": "Creator and maintainer of the library and its published package.",
@@ -536,6 +538,7 @@
       "featured": false,
       "lang": "CSS",
       "stars": 0,
+      "forks": 0,
       "year": "2026",
       "topics": [
         "web",
@@ -543,6 +546,7 @@
       ],
       "desc": "A tiny web app that breaks a long password or string into vertical per-character output.",
       "url": "https://github.com/alifadwitiyap/unword",
+      "fork": false,
       "caseFile": {
         "problem": "Long passwords and strings are hard to read back and verify character by character in a normal horizontal layout.",
         "role": "Creator — concept, implementation, and styling.",
@@ -558,19 +562,41 @@
       }
     },
     {
+      "id": "online-store-digital-records",
+      "name": "online-store-digital-records",
+      "featured": false,
+      "lang": "JavaScript",
+      "stars": 1,
+      "forks": 0,
+      "desc": "Tugas Besar DIPL",
+      "url": "https://github.com/alifadwitiyap/online-store-digital-records",
+      "homepage": "https://online-store-digital-records-theta.vercel.app",
+      "fork": true,
+      "caseFile": {
+        "proof": [
+          {
+            "label": "Repository",
+            "url": "https://github.com/alifadwitiyap/online-store-digital-records"
+          }
+        ]
+      }
+    },
+    {
       "id": "wa-bulk",
       "name": "WA-Bulk",
       "featured": false,
       "lang": "Python",
-      "stars": 0,
+      "stars": 1,
+      "forks": 0,
       "year": "2026",
       "topics": [
         "streamlit",
         "openwa",
         "sqlite"
       ],
-      "desc": "Personal WhatsApp bulk sender: scheduled or ad-hoc broadcasts with a monitoring dashboard and a responsible-sending guard (rate limits, jitter, cooldown). Streamlit + OpenWA + SQLite.",
+      "desc": "Personal WhatsApp bulk sender with scheduled or ad-hoc broadcasts, monitoring dashboard, and responsible-sending guard.",
       "url": "https://github.com/alifadwitiyap/WA-Bulk",
+      "fork": false,
       "caseFile": {
         "problem": "Sending the same message to many contacts by hand is slow and easy to get wrong, while naive bulk senders risk flooding recipients.",
         "role": "Creator — architecture, sending engine, and guard design.",
@@ -583,6 +609,44 @@
           }
         ],
         "outcome": ""
+      }
+    },
+    {
+      "id": "bloopie",
+      "name": "bloopie",
+      "featured": false,
+      "lang": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "desc": "Orca Boop quota and account switching plugin for Orca.",
+      "url": "https://github.com/alifadwitiyap/bloopie",
+      "fork": false,
+      "caseFile": {
+        "proof": [
+          {
+            "label": "Repository",
+            "url": "https://github.com/alifadwitiyap/bloopie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv-jkt-map",
+      "name": "cctv-jkt-map",
+      "featured": false,
+      "lang": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "desc": "Map CCTV Jakarta — React+Vite+TS and Rust WASM core with Stream Health Inspector and Camera Corridor.",
+      "url": "https://github.com/alifadwitiyap/cctv-jkt-map",
+      "fork": false,
+      "caseFile": {
+        "proof": [
+          {
+            "label": "Repository",
+            "url": "https://github.com/alifadwitiyap/cctv-jkt-map"
+          }
+        ]
       }
     }
   ],
