@@ -106,7 +106,21 @@ export function initMenu({ sections, getActive, goTo } = {}) {
   /* ---------- navigate (intent → close → resolver confirms) ---------- */
   function go(id) {
     if (!id) return;
+    const from = typeof getActive === "function" ? getActive() : sections?.active;
     closeMenu();
+    if (from === "mission-log" && id === "case-files" && !prefersReduced()) {
+      const veil = document.createElement("div");
+      veil.setAttribute("aria-hidden", "true");
+      Object.assign(veil.style, { position: "fixed", inset: "0", zIndex: "900", background: "#09090b", opacity: "0", transition: "opacity 400ms ease", pointerEvents: "none" });
+      document.body.append(veil);
+      requestAnimationFrame(() => { veil.style.opacity = "1"; });
+      window.setTimeout(() => { navigateTo(id); veil.style.opacity = "0"; window.setTimeout(() => veil.remove(), 400); }, 400);
+      return;
+    }
+    navigateTo(id);
+  }
+
+  function navigateTo(id) {
     // Prefer the section controller's goTo (it mirrors the hash and lets the
     // resolver confirm the active section); fall back to a local scroll.
     const navigate =

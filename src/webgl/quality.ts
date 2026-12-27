@@ -40,5 +40,7 @@ export class AdaptiveQuality {
     this.settled = true;
     return this.tier;
   }
+
+  reset(): void { this.samples = []; this.settled = false; }
 }
 

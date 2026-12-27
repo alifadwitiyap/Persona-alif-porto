@@ -11,6 +11,7 @@
   background:
     radial-gradient(120% 90% at 50% 0%, #17171d 0%, var(--ink) 62%),
     var(--ink);
+  contain: strict;
 }
 #gl {
   position: absolute;
@@ -46,6 +47,7 @@
 .shell {
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 /* Top nav */

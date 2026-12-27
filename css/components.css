@@ -75,6 +75,7 @@
   max-width: 430px;
   margin-left: auto;
   width: 100%;
+  contain: layout paint;
   transform-origin: center center;
   /* morph state is driven by js/main.js via CSS vars */
   --morph: 0;
@@ -713,6 +714,8 @@
   place-items: center;
   padding: var(--gutter);
   background: rgba(4, 4, 6, 0.86);
+  overflow: auto;
+  overscroll-behavior: contain;
   backdrop-filter: blur(4px);
 }
 .modal[hidden] { display: none; }
@@ -720,6 +723,7 @@
   width: min(680px, 100%);
   max-height: 84vh;
   overflow: auto;
+  overflow-wrap: anywhere;
   background: var(--ink-2);
   border: 3px solid var(--accent);
   clip-path: var(--clip-panel);
@@ -735,6 +739,7 @@
   clip-path: var(--clip-tag);
 }
 .modal__close:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.card__case-status, .spotlight__case-status { display: inline-block; margin-right: var(--sp-2); padding: 0.15rem 0.35rem; border: 1px solid currentColor; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- MENU trigger (topbar) ---------- */
 .menu-btn {

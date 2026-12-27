@@ -4,6 +4,17 @@
     "title": "4 LIFE — Alif Adwitiya Pratama",
     "description": "Portfolio of Alif Adwitiya Pratama. Built 4 Life — from real life needs to real life solutions."
   },
+  "ui": {
+    "caseLabels": { "problem": "Problem", "role": "Role", "approach": "Approach", "proof": "Proof", "outcome": "Outcome" },
+    "caseStatus": { "verified": "Verified", "unavailable": "Unavailable" },
+    "githubStars": "★ GITHUB STARS",
+    "openRepository": "Open Repository",
+    "openOnGithub": "Open on GitHub",
+    "forkTitle": "Fork of a team/org repository",
+    "forkBadge": "FORK",
+    "details": "Details",
+    "thesis": "Thesis"
+  },
   "_comment_sections": "Urutan key = urutan section di halaman. `scene` mengatur kamera 3D (focus/camX/camY/layout/motion + preset per rasio layar). `title` = judul besar, `index` = label kecil, `menu` = overlay chapter, `progress` = bar atas, `story` = microcopy naratif.",
   "sections": {
     "hero": {

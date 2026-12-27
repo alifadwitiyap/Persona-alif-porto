@@ -153,3 +153,6 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
+
+:where(main, section, header, footer, dialog, .panel, .card, .modal__box) { min-width: 0; }
+:where(p, li, td, th, a, button, .mono) { overflow-wrap: anywhere; }

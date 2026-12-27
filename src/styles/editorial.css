@@ -9,7 +9,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--ink); color: var(--paper); overflow-x: clip; }
-body { margin: 0; min-width: 320px; background: var(--ink); font-family: 'Arial Narrow', Arial, sans-serif; }
+body { margin: 0; min-width: 320px; background: var(--ink); font-family: 'Arial Narrow', Arial, sans-serif; overflow-x: clip; }
 button, a { color: inherit; }
 button { font: inherit; }
 [data-depth-secondary] { transition: opacity .45s var(--ease-editorial), filter .45s var(--ease-editorial); }
@@ -29,10 +29,11 @@ body[data-depth-focus='active'] [data-depth-secondary] { opacity: .52; filter: b
 .case-gallery { overflow: hidden; }
 .case-gallery__track { display: flex; gap: clamp(1rem, 3vw, 2rem); width: max-content; }
 .case-gallery__item { width: min(78vw, 28rem); flex: 0 0 auto; }
-.dossier-dialog { position: fixed; inset: 0; z-index: 950; display: grid; place-items: center; padding: var(--page-pad); background: rgba(7,7,9,.82); }
-.dossier-dialog__panel { width: min(42rem, 100%); max-height: min(80vh, 44rem); overflow: auto; background: var(--paper); color: var(--ink); padding: clamp(1.25rem, 4vw, 3rem); }
+.dossier-dialog { position: fixed; inset: 0; z-index: 950; display: grid; place-items: center; padding: var(--page-pad); background: rgba(7,7,9,.82); overflow: auto; overscroll-behavior: contain; }
+.dossier-dialog__panel { width: min(42rem, 100%); max-height: min(80vh, 44rem); overflow: auto; background: var(--paper); color: var(--ink); padding: clamp(1.25rem, 4vw, 3rem); overflow-wrap: anywhere; }
 .dossier-dialog__close { float: right; border: 0; background: transparent; cursor: pointer; }
 .reticle { position: fixed; z-index: 1200; width: 1.1rem; height: 1.1rem; border: 1px solid var(--signal); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); mix-blend-mode: difference; transition: width .25s var(--ease-editorial), height .25s var(--ease-editorial); }
 .reticle.is-target { width: 2.8rem; height: 2.8rem; }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) { .reticle { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .editorial-preloader__slash { transition: none; } }
+@media (prefers-reduced-motion: reduce) { [data-depth-secondary] { transition: none; filter: none !important; } body[data-depth-focus='active'] [data-depth-secondary] { opacity: 1; } }
