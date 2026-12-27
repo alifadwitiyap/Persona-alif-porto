@@ -740,6 +740,7 @@
 }
 .modal__close:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
 .card__case-status, .spotlight__case-status { display: inline-block; margin-right: var(--sp-2); padding: 0.15rem 0.35rem; border: 1px solid currentColor; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.card__case-status, .spotlight__case-status { justify-self: start; width: max-content; margin-right: 0; }
 
 /* ---------- MENU trigger (topbar) ---------- */
 .menu-btn {
@@ -844,6 +845,8 @@
 
 .spotlight__case-value,
 .card__case-value {
+  grid-column: 1 / -1;
+  min-width: 0;
   font-size: var(--step--1);
   color: var(--paper-dim);
   line-height: 1.5;
