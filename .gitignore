@@ -25,6 +25,7 @@ dist/
 
 # Local Orca audit artifacts
 .orca/
+.orca-phase*.md
 
 # Local task contract
 SPEC.md

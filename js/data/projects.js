@@ -17,6 +17,7 @@
  *               placeholder); omit `proof` entries you cannot link to.
  */
 import { loadContent } from "./content.js";
+export { dossierHash, dossierIdFromHash, caseFileStages } from "./case-files.js";
 
 const content = await loadContent();
 

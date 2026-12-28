@@ -20,3 +20,14 @@ export function sevenBeatTypography(heading: HTMLElement, chapterIndex: number, 
   const timer = window.setTimeout(() => letters.forEach((letter) => { letter.style.transform = ''; letter.style.opacity = ''; }), 40); return () => window.clearTimeout(timer);
 }
 
+export function bindRedactedWildcardInteraction(root: ParentNode = document): () => void {
+  const targets = [...root.querySelectorAll<HTMLElement>('[data-redacted-wildcard]')];
+  const activate = (target: HTMLElement, event: Event): void => {
+    if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return;
+    const index = Number(target.dataset.wildcardIndex || 0);
+    target.dispatchEvent(new CustomEvent('redacted-wildcard-activate', { bubbles: true, detail: { index: Number.isFinite(index) ? index : 0 } }));
+  };
+  const cleanups = targets.map((target) => { target.tabIndex = target.tabIndex < 0 ? 0 : target.tabIndex; const click = (event: Event) => activate(target, event); const key = (event: Event) => activate(target, event); target.addEventListener('click', click); target.addEventListener('keydown', key); return () => { target.removeEventListener('click', click); target.removeEventListener('keydown', key); }; });
+  return () => cleanups.forEach((cleanup) => cleanup());
+}
+

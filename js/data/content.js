@@ -85,9 +85,31 @@ export function loadContent() {
         console.error("[content] content.json bukan object — diperlakukan sebagai kosong.");
         return {};
       }
+      assertContent(json);
       return json;
     });
   return inflight;
+}
+
+/** Keep renderer-owned chrome labels in the same editable source as domain copy. */
+function assertContent(json) {
+  if (!json.ui || typeof json.ui !== "object" || Array.isArray(json.ui)) {
+    throw new Error("[content] ui must be an object");
+  }
+  ["githubStars", "openRepository", "openOnGithub", "forkTitle", "forkBadge", "details", "thesis"]
+    .forEach((key) => {
+      if (typeof json.ui[key] !== "string" || !json.ui[key].trim()) throw new Error(`[content] ui.${key} must be a non-empty string`);
+    });
+  if (!json.ui.caseLabels || typeof json.ui.caseLabels !== "object") throw new Error("[content] ui.caseLabels must be an object");
+  ["problem", "role", "approach", "proof", "outcome"].forEach((key) => {
+    if (typeof json.ui.caseLabels[key] !== "string" || !json.ui.caseLabels[key].trim()) throw new Error(`[content] ui.caseLabels.${key} must be a non-empty string`);
+  });
+  if (!json.ui.caseStatus || typeof json.ui.caseStatus !== "object" || Array.isArray(json.ui.caseStatus)) {
+    throw new Error("[content] ui.caseStatus must be an object");
+  }
+  ["verified", "unavailable"].forEach((key) => {
+    if (typeof json.ui.caseStatus[key] !== "string" || !json.ui.caseStatus[key].trim()) throw new Error(`[content] ui.caseStatus.${key} must be a non-empty string`);
+  });
 }
 
 /** Read a slice of the content file (no separate load of its own). */

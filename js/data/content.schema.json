@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alifadwitiyap.github.io/Persona-alif-porto/schemas/content-root.json",
+  "title": "4 LIFE root content",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "site": { "$ref": "#/$defs/domain" },
+    "ui": { "$ref": "#/$defs/ui" },
+    "sections": { "$ref": "#/$defs/domain" },
+    "hero": { "$ref": "#/$defs/domain" },
+    "profile": { "$ref": "#/$defs/domain" },
+    "skills": { "$ref": "#/$defs/domain" },
+    "experience": { "$ref": "#/$defs/domain" },
+    "hallOfFame": { "$ref": "#/$defs/domain" },
+    "projects": { "$ref": "#/$defs/domain" },
+    "contact": { "$ref": "#/$defs/domain" },
+    "footer": { "$ref": "#/$defs/domain" },
+    "experience_more_label": { "type": "string" },
+    "case_files_note": { "type": "string" },
+    "case_files_disclosure": { "type": "string" }
+  },
+  "$defs": {
+    "domain": {
+      "description": "Legacy domain shape is intentionally permissive. Runtime renderers validate the fields they consume.",
+      "type": ["object", "array", "string", "number", "boolean", "null"]
+    },
+    "labelMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "ui": {
+      "type": "object",
+      "required": ["caseLabels", "caseStatus", "githubStars", "openRepository", "openOnGithub", "forkTitle", "forkBadge", "details", "thesis"],
+      "additionalProperties": true,
+      "properties": {
+        "caseLabels": {
+          "allOf": [
+            { "$ref": "#/$defs/labelMap" },
+            { "required": ["problem", "role", "approach", "proof", "outcome"] }
+          ]
+        },
+        "caseStatus": {
+          "allOf": [
+            { "$ref": "#/$defs/labelMap" },
+            { "required": ["verified", "unavailable"] }
+          ]
+        },
+        "githubStars": { "type": "string", "minLength": 1 },
+        "openRepository": { "type": "string", "minLength": 1 },
+        "openOnGithub": { "type": "string", "minLength": 1 },
+        "forkTitle": { "type": "string", "minLength": 1 },
+        "forkBadge": { "type": "string", "minLength": 1 },
+        "details": { "type": "string", "minLength": 1 },
+        "thesis": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

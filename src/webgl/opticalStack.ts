@@ -4,9 +4,10 @@ import type { OpticalState, QualityTier } from './types';
 export class OpticalStack {
   readonly state: OpticalState = { focus: 3, blur: 0, radial: 0, directional: 0, chromatic: 0, velocity: 0 };
   private readonly reducedMotion: boolean;
-  private readonly tier: QualityTier;
+  private tier: QualityTier;
 
   constructor(tier: QualityTier, reducedMotion = false) { this.tier = tier; this.reducedMotion = reducedMotion; }
+  setTier(tier: QualityTier): void { this.tier = tier; }
 
   update(focus: number, velocity: number, dt = 1 / 60): OpticalState {
     const speed = this.reducedMotion ? 0 : Math.min(1, Math.abs(velocity) / 2.2);

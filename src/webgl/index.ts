@@ -61,12 +61,12 @@ export class WebGLExperience {
     this.scroll.update(time); const sample = this.flight.apply(this.camera, this.scroll.progress, this.capabilities.reducedMotion ? 1 : .18); this.optical.update(sample.focus, this.scroll.velocity, dt);
     updateSetPieces(this.groups, this.scroll.progress, this.pointer, this.scroll.velocity, time / 1000);
     this.hooks.hero?.(this.groups.hero, this.scroll.progress); this.hooks.skills?.(this.groups.skills, this.scroll.progress, this.pointer); this.hooks.mission?.(this.groups.mission, this.scroll.progress); this.hooks.caseFiles?.(this.groups.caseFiles, this.scroll.progress, this.scroll.velocity);
-    this.renderer.render(this.scene, this.camera); this.quality.record(dt * 1000); this.raf = requestAnimationFrame(this.frame);
+    this.renderer.render(this.scene, this.camera); const tier = this.quality.record(dt * 1000); this.optical.setTier(tier); this.raf = requestAnimationFrame(this.frame);
   };
 
   private resize = (): void => { if (!this.renderer || !this.mount) return; const width = this.mount.clientWidth || window.innerWidth; const height = this.mount.clientHeight || window.innerHeight; this.camera.aspect = width / Math.max(1, height); this.camera.updateProjectionMatrix(); this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.quality.tier === 'high' ? 2 : this.quality.tier === 'medium' ? 1.5 : 1)); this.renderer.setSize(width, height, false); };
   private pointerMove = (event: PointerEvent): void => { this.pointer.set((event.clientX / window.innerWidth) * 2 - 1, -(event.clientY / window.innerHeight) * 2 + 1); };
-  private bind(): void { window.addEventListener('resize', this.resize, { passive: true }); window.addEventListener('pointermove', this.pointerMove, { passive: true }); document.addEventListener('visibilitychange', () => document.hidden ? this.stop() : this.start()); this.canvas?.addEventListener('webglcontextlost', (event) => { event.preventDefault(); this.stop(); if (this.mount) this.mount.dataset.webgl = 'fallback'; }); }
+  private bind(): void { window.addEventListener('resize', this.resize, { passive: true }); window.addEventListener('pointermove', this.pointerMove, { passive: true }); document.addEventListener('visibilitychange', () => document.hidden ? this.stop() : this.start()); this.canvas?.addEventListener('webglcontextlost', (event) => { event.preventDefault(); this.stop(); this.renderer?.dispose(); if (this.mount) { this.mount.dataset.webgl = 'fallback'; this.canvas?.remove(); } }); }
 }
 
 export * from './cameraFlight';

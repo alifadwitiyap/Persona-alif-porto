@@ -7,9 +7,12 @@ import { projects, featuredProject, repoCount } from "./data/projects.js";
 import { experience } from "./data/experience.js";
 import { hallOfFame } from "./data/hall-of-fame.js";
 import { loadContent } from "./data/content.js";
+import { caseFileStages, dossierHash, dossierIdFromHash } from "./data/case-files.js";
 
 /** The whole master content file — used for the chrome this module renders. */
 const content = await loadContent();
+const ui = content.ui || {};
+const uiLabel = (path, fallback) => path.split(".").reduce((value, key) => value?.[key], ui) || fallback;
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -131,7 +134,7 @@ export function renderHallOfFame() {
         <div class="hof-academic__body">
           <h3 class="hof-academic__degree">${esc(a.degree)}</h3>
           <p class="hof-academic__school">${esc(a.school)} · ${esc(a.period)}</p>
-          <p class="hof-academic__thesis"><span class="hof-academic__kicker">Thesis</span> ${esc(a.thesis)}</p>
+          <p class="hof-academic__thesis"><span class="hof-academic__kicker">${esc(uiLabel("thesis", "Thesis"))}</span> ${esc(a.thesis)}</p>
         </div>
       </article>`;
   }
@@ -184,40 +187,25 @@ export function renderHallOfFame() {
  */
 function renderCaseBlock(cf, prefix) {
   if (!cf) return "";
-  const rows = [
-    ["Problem", cf.problem],
-    ["Role", cf.role],
-    ["Approach", cf.approach],
-    ["Outcome", cf.outcome],
-  ]
-    .filter(([, value]) => value) // drop empty/absent rows (e.g. no Outcome)
+  const rows = caseFileStages(cf, content.ui)
     .map(
-      ([label, value]) => `
+      ({ label, value, status }) => `
         <div class="${prefix}__case-row">
           <span class="${prefix}__case-label">${label}</span>
-          <span class="${prefix}__case-value">${esc(value)}</span>
+          <span class="${prefix}__case-status">${esc(status)}</span>
+          <span class="${prefix}__case-value">${Array.isArray(value)
+            ? value.map((item) => `<a href="${attrUrl(item.url)}" rel="noopener" target="_blank">${esc(item.label || item.url)} ↗</a>`).join(" · ")
+            : esc(value)}</span>
         </div>`
     )
     .join("");
 
-  const proof =
-    Array.isArray(cf.proof) && cf.proof.length
-      ? `<ul class="${prefix}__proof">${cf.proof
-          .filter((l) => l && l.url)
-          .map(
-            (l) =>
-              `<li><a href="${attrUrl(l.url)}" rel="noopener" target="_blank">${esc(l.label || l.url)} ↗</a></li>`
-          )
-          .join("")}</ul>`
-      : "";
-
   const why = cf.why ? `<p class="${prefix}__why">${esc(cf.why)}</p>` : "";
 
-  if (!rows && !proof && !why) return "";
+  if (!rows && !why) return "";
   return `
     <div class="${prefix}__case">
       ${rows}
-      ${proof}
       ${why}
     </div>`;
 }
@@ -229,7 +217,7 @@ export function renderSpotlight() {
   slot.innerHTML = `
     <div class="spotlight">
       <div>
-        <div class="spotlight__metric">${esc(f.stars)}<small>★ GITHUB STARS</small></div>
+        <div class="spotlight__metric">${esc(f.stars)}<small>${esc(uiLabel("githubStars", "★ GITHUB STARS"))}</small></div>
         <div class="tags" style="margin-top:var(--sp-4)">
           ${(f.topics || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
         </div>
@@ -238,7 +226,7 @@ export function renderSpotlight() {
         <h3 style="margin-bottom:var(--sp-3)">${esc(f.name)}</h3>
         <p class="card__desc">${esc(f.desc)}</p>
         ${renderCaseBlock(f.caseFile, "spotlight")}
-        <a class="btn btn--primary" href="${attrUrl(f.url)}" rel="noopener" target="_blank">Open Repository</a>
+        <a class="btn btn--primary" href="${attrUrl(f.url)}" rel="noopener" target="_blank">${esc(uiLabel("openRepository", "Open Repository"))}</a>
       </div>
     </div>`;
 }
@@ -253,7 +241,7 @@ export function renderProjects() {
       <article class="card${p.fork ? " card--fork" : ""}" data-project="${esc(p.id)}">
         ${
           p.fork
-            ? `<span class="card__fork" title="Fork of a team/org repository">FORK</span>`
+            ? `<span class="card__fork" title="${esc(uiLabel("forkTitle", "Fork of a team/org repository"))}">${esc(uiLabel("forkBadge", "FORK"))}</span>`
             : ""
         }
         <div class="card__top">
@@ -266,7 +254,7 @@ export function renderProjects() {
           <span>★ ${esc(p.stars)}</span>
           <span>${esc(p.year)}</span>
         </div>
-        <button class="btn" style="margin-top:var(--sp-4)" data-open="${esc(p.id)}">Details</button>
+        <button class="btn" style="margin-top:var(--sp-4)" data-open="${esc(p.id)}" data-hash="${esc(dossierHash(p.id))}" aria-haspopup="dialog" aria-controls="modal">${esc(uiLabel("details", "Details"))}</button>
       </article>`
     )
     .join("");
@@ -431,6 +419,7 @@ export function openModal(id) {
   const body = $("#modal-body");
   if (!p || !modal || !body) return;
   lastFocus = document.activeElement;
+  history.replaceState(null, "", dossierHash(p.id));
 
   // Evidence-first block — the SAME renderer the cards and spotlight use, so
   // the escaping lives in one place (it already takes a BEM prefix).
@@ -449,7 +438,7 @@ export function openModal(id) {
     <div class="tags" style="margin:var(--sp-4) 0">
       ${(p.topics || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
     </div>
-    <a class="btn btn--primary" href="${attrUrl(p.url)}" rel="noopener" target="_blank">Open on GitHub</a>`;
+    <a class="btn btn--primary" href="${attrUrl(p.url)}" rel="noopener" target="_blank">${esc(uiLabel("openOnGithub", "Open on GitHub"))}</a>`;
   modal.hidden = false;
   document.body.classList.add("is-locked");
   $("#modal-close")?.focus();
@@ -459,6 +448,7 @@ export function closeModal() {
   const modal = modalRoot();
   if (!modal || modal.hidden) return;
   modal.hidden = true;
+  if (dossierIdFromHash(location.hash)) history.replaceState(null, "", "#case-files");
   document.body.classList.remove("is-locked");
   if (lastFocus instanceof HTMLElement && document.contains(lastFocus)) lastFocus.focus();
 }
@@ -476,6 +466,9 @@ export function initUI() {
   renderSpotlight();
   renderProjects();
   renderContact();
+
+  const deepLinkedId = dossierIdFromHash(location.hash);
+  if (deepLinkedId) openModal(deepLinkedId);
 
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -524,6 +517,12 @@ export function initUI() {
       e.preventDefault();
       first.focus();
     }
+  });
+
+  window.addEventListener("hashchange", () => {
+    const id = dossierIdFromHash(location.hash);
+    if (id) openModal(id);
+    else if (isModalOpen()) closeModal();
   });
 
   return { repoCount };

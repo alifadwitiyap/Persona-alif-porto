@@ -149,6 +149,7 @@ html:not([data-section="hero"]) .chapter-progress__meta { color: var(--paper-dim
      scroll. If the rows ever exceed it, the list scrolls internally. */
   max-height: 100%;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   padding: var(--sp-6) var(--sp-6) var(--sp-5);
